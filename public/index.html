@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A mini environmental monitoring Web GIS that shows live temperature, humidity and wind at three places in Islamabad, using the Open-Meteo API and MapLibre GL JS.">
+  <meta name="author" content="Muhammad Abdullah">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1f5ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101e20" media="(prefers-color-scheme: dark)">
+  <title>Islamabad Weather Watch | Web GIS Application</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#map">Skip to map</a>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Islamabad Weather Watch, reload">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M11.25 2h1.5v7.1l5.9-3.4.75 1.3-5.9 3.4 2.1 1.2-.75 1.3-2.85-1.65V22h-1.5v-10.75L7.65 12.9l-.75-1.3 2.1-1.2-5.9-3.4.75-1.3 5.9 3.4V2Z"/></svg>
+      </span>
+      <span>Islamabad Weather Watch</span>
+    </a>
+    <p class="course"><span>Web GIS Application</span><span aria-hidden="true">·</span><span>Lab Assignment 3</span></p>
+    <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch colour theme">
+      <svg class="moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a.75.75 0 0 0-.98-.94A10 10 0 1 0 21.64 15.6a.75.75 0 0 0-.94-.98Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg>
+    </button>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" aria-labelledby="panel-title">
+      <div class="panel-intro">
+        <p class="eyebrow">Open air · Live weather</p>
+        <h1 id="panel-title">Three places,<br><span>one sky</span></h1>
+        <p class="lede">Current conditions at three places in Islamabad, from the Margalla Hills down to Rawal Lake. Marker colour follows temperature.</p>
+      </div>
+
+      <div class="status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Loading current weather…</span>
+        <button class="refresh" id="refresh" type="button" aria-label="Refresh weather">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path fill="currentColor" d="M20.5 3.5v6h-6z"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+
+      <ol class="places" id="places" aria-label="Monitored places"></ol>
+
+      <section class="legend" aria-labelledby="legend-title">
+        <h2 id="legend-title">Temperature</h2>
+        <div class="ramp" aria-hidden="true"></div>
+        <div class="ramp-labels"><span id="ramp-min">–</span><span id="ramp-max">–</span></div>
+        <p class="legend-note">Colours run from the coolest to the warmest of the three current readings, so even a small difference shows.</p>
+      </section>
+
+      <section class="request" aria-labelledby="request-title">
+        <div class="request-head">
+          <h2 id="request-title">API request</h2>
+          <button class="copy" id="copy-url" type="button">Copy</button>
+        </div>
+        <code id="api-url"></code>
+        <p class="legend-note">One Open-Meteo request returns all three places. Data refreshes every 15 minutes.</p>
+      </section>
+
+      <footer class="credits">
+        <p>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Basemap © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+        <p>Muhammad Abdullah · FA23-BRG-040</p>
+      </footer>
+    </aside>
+
+    <section class="map-wrap" aria-label="Weather map">
+      <div id="map" tabindex="0" aria-label="Map of Islamabad with three weather markers"></div>
+      <div class="map-error" id="map-error" hidden></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>

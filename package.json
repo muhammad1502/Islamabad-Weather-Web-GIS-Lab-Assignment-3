@@ -1,0 +1,13 @@
+{
+  "name": "islamabad-weather-web-gis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini environmental monitoring Web GIS: live temperature, humidity and wind at three places in Islamabad (Open-Meteo API, MapLibre GL JS).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.js"
+  }
+}
